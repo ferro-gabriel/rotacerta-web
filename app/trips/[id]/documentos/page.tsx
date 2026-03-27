@@ -15,7 +15,7 @@ export default async function DocumentosPage({ params }: { params: Promise<{ id:
     .from('documents')
     .select('*')
     .eq('trip_id', id)
-    .order('created_at' as any, { ascending: false })
+    .order('valid_date', { ascending: false })
 
   return <DocumentosClient trip={trip} initialDocuments={documents ?? []} />
 }

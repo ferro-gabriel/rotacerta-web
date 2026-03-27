@@ -45,7 +45,7 @@ export default function ShareClient({ trip, days, stops }: { trip: Trip; days: D
         {/* Capa da viagem */}
         <div className="mb-8">
           <div className="flex gap-1 mb-4">
-            {days.slice(0, 6).map((d, i) => (
+            {days.slice(0, 6).map((d) => (
               <div key={d.id} className="h-1.5 flex-1 rounded-full" style={{ background: d.color }} />
             ))}
           </div>

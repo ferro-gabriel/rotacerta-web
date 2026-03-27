@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
@@ -22,7 +23,7 @@ type Props = {
 const CURRENCIES = ['BRL', 'USD', 'EUR', 'GBP', 'ARS', 'CLP', 'PEN']
 
 export default function DashboardClient({ trips: initialTrips, user }: Props) {
-  const [trips, setTrips] = useState(initialTrips)
+  const [trips] = useState(initialTrips)
   const [showModal, setShowModal] = useState(false)
   const [title, setTitle] = useState('')
   const [startDate, setStartDate] = useState('')
@@ -92,7 +93,7 @@ export default function DashboardClient({ trips: initialTrips, user }: Props) {
         <div className="flex items-center gap-3">
           <span className="text-[12px] text-[#9e9b96]">{user.name}</span>
           {user.avatar_url
-            ? <img src={user.avatar_url} className="w-7 h-7 rounded-full" alt="" />
+            ? <Image src={user.avatar_url!} width={28} height={28} className="rounded-full" alt="" />
             : <div className="w-7 h-7 rounded-full bg-[#252525] border border-white/10 flex items-center justify-center text-[11px] text-[#9e9b96]">
                 {user.name.charAt(0).toUpperCase()}
               </div>

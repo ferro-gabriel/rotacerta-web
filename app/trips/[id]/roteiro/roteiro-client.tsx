@@ -178,6 +178,7 @@ export default function RoteiroClient({ trip, initialDays, initialStops }: {
       name = selectedPlace.structured_formatting.main_text
       // Buscar coordenadas via Places Service
       await new Promise<void>(resolve => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         placesRef.current?.getDetails({ placeId: selectedPlace.place_id, fields: ['geometry'] }, (result: any) => {
           if (result?.geometry?.location) {
             lat = result.geometry.location.lat()
@@ -188,6 +189,7 @@ export default function RoteiroClient({ trip, initialDays, initialStops }: {
       })
     } else if (stopQuery && geocoderRef.current) {
       await new Promise<void>(resolve => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         geocoderRef.current!.geocode({ address: stopQuery }, (results: any) => {
           if (results?.[0]?.geometry?.location) {
             lat = results[0].geometry.location.lat()

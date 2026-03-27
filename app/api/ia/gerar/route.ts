@@ -67,7 +67,7 @@ Retorne APENAS um JSON válido neste formato exato:
       }).select().single()
 
       if (dayData) {
-        const stopsToInsert = (d.stops ?? []).map((s: any, j: number) => ({
+        const stopsToInsert = (d.stops ?? []).map((s: Record<string, unknown>, j: number) => ({
           trip_id, day_id: dayData.id, name: s.name, category: s.category ?? 'other',
           arrival_time: s.arrival_time ?? null, duration_min: s.duration_min ?? null,
           notes: s.notes ?? null, sort_order: j,

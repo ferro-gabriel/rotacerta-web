@@ -10,7 +10,7 @@ type Day  = { id: string; date: string; label: string | null; color: string }
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 const MONTHS   = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']
 
-export default function CalendarioClient({ trip, days }: { trip: Trip; days: Day[] }) {
+export default function CalendarioClient({ days }: { trip: Trip; days: Day[] }) {
   const params = useParams()
   const tripId = params.id as string
 
